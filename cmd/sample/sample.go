@@ -7,6 +7,8 @@ import (
 	"os"
 	"time"
 
+	"cooking-go/pkg/oop"
+
 	"github.com/sirupsen/logrus"
 )
 
@@ -19,7 +21,7 @@ func (f *ISimpleFormatter) Format(entry *logrus.Entry) ([]byte, error) {
 }
 
 func InitCheckLog() {
-	file, err := os.OpenFile("tmp.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
+	file, err := os.OpenFile("tmp.log", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o666)
 	checkLog.SetFormatter(new(ISimpleFormatter))
 	if err == nil {
 		checkLog.Out = file
@@ -79,5 +81,6 @@ func Fb() {
 }
 
 func main() {
-	Fb()
+	fmt.Printf("Run main\n")
+	oop.DoEcho()
 }

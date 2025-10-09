@@ -1,3 +1,4 @@
+// Package tm time 相关方法定义
 package tm
 
 import "time"
